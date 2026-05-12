@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@300;400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-brand: #00F0FF; /* Precise design cyan */
+  --color-base: #050505;
+  --color-surface: #0a0a0a;
+}
+
+:root {
+  background-color: var(--color-base);
+  color: #fff;
+}
+
+body {
+  @apply antialiased overflow-x-hidden selection:bg-brand selection:text-base;
+}
+
+.brutalist-border {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.thick-frame {
+  border: 12px solid #111;
+}
+
+.magnetic-button {
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes progress-light-up {
+  from { opacity: 0.2; }
+  to { opacity: 1; filter: drop-shadow(0 0 8px var(--color-brand)); }
+}
+
+@keyframes ripple {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+.animate-ripple {
+  animation: ripple 6s ease-in-out infinite;
+}
+
+.pulse-line {
+  height: 2px;
+  background: var(--color-brand);
+  opacity: 0.2;
+}
+
+.pulse-line.active {
+  animation: progress-light-up 1s forwards;
+}
